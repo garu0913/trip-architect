@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ── Design System ─────────────────────────── */
+@theme {
+  --color-base: #FAF9F7;
+  --color-base-sub: #F2EFEB;
+  --color-surface: #FFFFFF;
+  --color-text: #3E3A37;
+  --color-text-sub: #8A827B;
+  --color-text-muted: #B5AFA8;
+  --color-accent: #B86B52;
+  --color-accent-hover: #A35D47;
+  --color-edge: #E6E1DC;
+  --color-dark-panel: #5C524E;
+  --color-dark-panel-hover: #4A423E;
+  --color-warm-alert: #D4915E;
+
+  --font-sans: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Noto Serif JP', 'Georgia', serif;
+}
+
+/* ── Base Styles ───────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Serif Headings ────────────────────────── */
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: 0.04em;
+}
+
+/* ── Wide Tracking ─────────────────────────── */
+.tracking-editorial {
+  letter-spacing: 0.12em;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-base-sub);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-edge);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ── Transitions ───────────────────────────── */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Card Style ────────────────────────────── */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-edge);
+  border-radius: 2px;
+}
+
+.card-elevated {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-edge);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(62, 58, 55, 0.04);
+}
+
+/* ── Button Base ───────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background-color: var(--color-dark-panel);
+  color: #FAFAF8;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-dark-panel-hover);
+  transform: translateY(-1px);
+}
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background-color: var(--color-accent);
+  color: #FAFAF8;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--color-text-sub);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--color-edge);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-ghost:hover {
+  color: var(--color-text);
+  border-color: var(--color-text-sub);
+}
+
+/* ── Input ─────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-edge);
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ── Badge ─────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 1px;
+}
+
+.badge-must {
+  background-color: #B86B52;
+  color: #FAFAF8;
+}
+
+.badge-wish {
+  background-color: #D4915E;
+  color: #FAFAF8;
+}
+
+/* ── Animate Fade In ───────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* ── Modal Animations ─────────────────────── */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 0.3s ease-out forwards;
+}
+
+@keyframes fadeOverlay {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-overlay {
+  animation: fadeOverlay 0.2s ease-out forwards;
+}
+
+/* ── Trip Card ────────────────────────────── */
+.card-trip {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-edge);
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-trip:hover {
+  border-color: var(--color-text-muted);
+  box-shadow: 0 4px 20px rgba(62, 58, 55, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ── Toast ─────────────────────────────────── */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+.animate-toast-in {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.animate-toast-out {
+  animation: slideOutRight 0.3s ease-in forwards;
+}
+
+/* ── Stagger Children ─────────────────────── */
+.stagger-child {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.stagger-child:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.stagger-child:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stagger-child:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.stagger-child:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.stagger-child:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.stagger-child:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+.stagger-child:nth-child(7) {
+  animation-delay: 0.35s;
+}
+
+.stagger-child:nth-child(8) {
+  animation-delay: 0.4s;
+}
+
+.stagger-child:nth-child(9) {
+  animation-delay: 0.45s;
+}
