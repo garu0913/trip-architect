@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, RotateCcw } from 'lucide-react';
 import { getExamById } from '../data';
 import { JournalProblem } from '../components/JournalProblem';
 import { TableProblem } from '../components/TableProblem';
@@ -91,57 +91,31 @@ export function BokiExam({ examId }: { examId: string }) {
     { key: 'p2', label: '第2問' },
     { key: 'p3', label: '第3問' },
   ];
-  const tabIndex = tabs.findIndex((t) => t.key === activeTab);
 
   return (
-    <div className="max-w-4xl mx-auto pb-28">
-      {/* Top control bar */}
-      <div className="sticky top-14 z-10 bg-[var(--boki-surface)] border-b border-[var(--boki-border)]">
-        <div className="px-4 sm:px-8 py-3 flex items-center justify-between">
-          <Link
-            to="/boki"
-            className="inline-flex items-center gap-1.5 text-sm text-[var(--boki-text-sub)] hover:text-[var(--boki-text)] transition-colors"
-          >
-            <ArrowLeft size={15} />
+    <div className="max-w-4xl mx-auto pb-20">
+      {/* Banner */}
+      <div className="bg-[var(--boki-primary)] text-white px-4 sm:px-8 py-4">
+        <div className="flex items-center justify-between mb-2">
+          <Link to="/boki" className="inline-flex items-center gap-1.5 text-xs text-white/80 hover:text-white transition-colors">
+            <ArrowLeft size={13} />
             試験一覧
           </Link>
-          <div className="flex items-center gap-4">
-            {!submitted && (
-              <span className={`text-sm font-medium tabular-nums ${isLowTime ? 'text-[var(--boki-incorrect)]' : 'text-[var(--boki-text-sub)]'}`}>
-                残り {formatTime(secondsLeft)}
-              </span>
-            )}
-            <button
-              onClick={handleReset}
-              className="inline-flex items-center gap-1 text-xs text-[var(--boki-text-sub)] hover:text-[var(--boki-text)] border border-[var(--boki-border)] rounded-sm px-2.5 py-1.5"
-            >
-              <RotateCcw size={13} />
-              やり直す
-            </button>
-          </div>
+          <button
+            onClick={handleReset}
+            className="inline-flex items-center gap-1 text-xs text-white/80 hover:text-white border border-white/40 rounded-sm px-2.5 py-1"
+          >
+            <RotateCcw size={12} />
+            やり直す
+          </button>
         </div>
-        <div className="px-4 sm:px-8 flex gap-6">
-          {tabs.map((t) => (
-            <button
-              key={t.key}
-              data-active={activeTab === t.key}
-              onClick={() => setActiveTab(t.key)}
-              className="boki-tab pb-2.5 text-sm"
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        <h1 className="text-lg sm:text-xl font-bold">{exam.title}</h1>
+        <p className="text-xs text-white/80">{exam.subtitle}</p>
       </div>
 
-      <div className="px-4 sm:px-8 pt-6">
-        <div className="mb-6">
-          <h1 className="text-xl sm:text-2xl font-bold text-[var(--boki-text)] mb-1">{exam.title}</h1>
-          <p className="text-sm text-[var(--boki-text-sub)]">{exam.subtitle}</p>
-        </div>
-
+      <div className="px-4 sm:px-8 pt-5">
         {submitted && (
-          <div className="bg-[var(--boki-surface)] border border-[var(--boki-border)] rounded-sm p-6 mb-6">
+          <div className="bg-[var(--boki-surface)] border border-[var(--boki-border)] rounded-sm p-6 mb-5">
             <div className="flex items-baseline gap-2 mb-3">
               <span className="text-3xl font-bold text-[var(--boki-text)] tabular-nums">{totalScore}</span>
               <span className="text-[var(--boki-text-sub)] text-sm">/ 100点</span>
@@ -149,7 +123,7 @@ export function BokiExam({ examId }: { examId: string }) {
                 className={`ml-3 text-xs px-2.5 py-1 rounded-sm ${
                   totalScore >= 70
                     ? 'bg-[var(--boki-correct-bg)] text-[var(--boki-correct)]'
-                    : 'bg-[var(--boki-incorrect-bg)] text-[var(--boki-incorrect)]'
+                    : 'bg-[var(--boki-incorrect-bg)] text-white'
                 }`}
               >
                 {totalScore >= 70 ? '合格ライン到達' : '合格ラインまであと少し'}
@@ -206,45 +180,39 @@ export function BokiExam({ examId }: { examId: string }) {
         )}
       </div>
 
-      {/* Bottom control bar */}
-      <div className="fixed bottom-0 left-0 right-0 bg-[var(--boki-surface)] border-t border-[var(--boki-border)]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
-          <button
-            disabled={tabIndex === 0}
-            onClick={() => setActiveTab(tabs[tabIndex - 1].key)}
-            className="inline-flex items-center gap-1 text-sm text-[var(--boki-text-sub)] disabled:opacity-30 hover:text-[var(--boki-text)]"
-          >
-            <ChevronLeft size={16} />
-            前の問題
-          </button>
+      {/* Bottom control bar: tabs + timer + submit, all in one, like a real CBT footer */}
+      <div className="fixed bottom-0 left-0 right-0 bg-[var(--boki-text)] text-white z-20">
+        <div className="max-w-4xl mx-auto px-2 sm:px-4 h-12 flex items-center justify-between gap-2">
+          <div className="flex h-full">
+            {tabs.map((t) => (
+              <button
+                key={t.key}
+                data-active={activeTab === t.key}
+                onClick={() => setActiveTab(t.key)}
+                className="boki-tab h-full px-4 sm:px-6 text-sm font-medium"
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
 
-          {!submitted && tabIndex < tabs.length - 1 && (
-            <button
-              onClick={() => setActiveTab(tabs[tabIndex + 1].key)}
-              className="boki-btn-primary inline-flex items-center gap-1 text-sm px-5 py-2 rounded-sm"
-            >
-              次の問題
-              <ChevronRight size={16} />
-            </button>
-          )}
-          {!submitted && tabIndex === tabs.length - 1 && (
-            <button
-              onClick={() => setSubmitted(true)}
-              className="boki-btn-primary text-sm px-6 py-2 rounded-sm font-medium"
-            >
-              採点する
-            </button>
-          )}
-          {submitted && (
-            <button
-              disabled={tabIndex === tabs.length - 1}
-              onClick={() => setActiveTab(tabs[tabIndex + 1].key)}
-              className="inline-flex items-center gap-1 text-sm text-[var(--boki-text-sub)] disabled:opacity-30 hover:text-[var(--boki-text)]"
-            >
-              次の問題
-              <ChevronRight size={16} />
-            </button>
-          )}
+          <div className="flex items-center gap-4">
+            {!submitted ? (
+              <span className={`text-sm font-medium tabular-nums ${isLowTime ? 'text-red-300' : 'text-white/80'}`}>
+                残り時間：{formatTime(secondsLeft)}
+              </span>
+            ) : (
+              <span className="text-sm font-medium tabular-nums text-white/80">採点済み</span>
+            )}
+            {!submitted && (
+              <button
+                onClick={() => setSubmitted(true)}
+                className="boki-btn-primary text-sm font-semibold px-4 sm:px-6 h-12"
+              >
+                試験終了
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

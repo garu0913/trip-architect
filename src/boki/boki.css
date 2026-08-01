@@ -9,10 +9,13 @@
   --boki-primary: #1e4b8f;
   --boki-primary-hover: #163a70;
   --boki-primary-soft: #e5edf9;
-  --boki-correct: #197a51;
-  --boki-correct-bg: #e5f5ec;
-  --boki-incorrect: #b93a3a;
-  --boki-incorrect-bg: #fbeaea;
+  --boki-panel-bg: #dee8f6;
+  --boki-panel-border: #b9cbe6;
+  --boki-section-bar: #3c4657;
+  --boki-correct: #0f7a3d;
+  --boki-correct-bg: #cdedd8;
+  --boki-incorrect: #ffffff;
+  --boki-incorrect-bg: #e2483f;
   --boki-header-bg: #16233b;
   --boki-header-text: #e7ecf5;
 
@@ -31,15 +34,38 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Answer field: always a clear white box with a visible border, so it
+   reads as "type here" against any surrounding tinted panel. */
+.boki-answer {
+  background-color: #ffffff;
+  border: 1.5px solid var(--boki-primary);
+  border-radius: 2px;
+}
+
+.boki-answer:disabled,
+.boki-answer[data-graded="true"] {
+  border-color: var(--boki-border-strong);
+}
+
+.boki-answer[data-graded="true"][data-correct="true"] {
+  background-color: var(--boki-correct-bg);
+  border-color: var(--boki-correct);
+}
+
+.boki-answer[data-graded="true"][data-correct="false"] {
+  background-color: var(--boki-incorrect-bg);
+  border-color: var(--boki-incorrect-bg);
+  color: #ffffff;
+}
+
 .boki-tab {
-  border-bottom: 2px solid transparent;
   color: var(--boki-text-muted);
+  background: transparent;
 }
 
 .boki-tab[data-active="true"] {
-  border-bottom-color: var(--boki-primary);
-  color: var(--boki-primary);
-  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--boki-primary);
 }
 
 .boki-btn-primary {
