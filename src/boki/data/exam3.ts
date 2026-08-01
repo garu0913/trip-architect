@@ -15,6 +15,7 @@ export const exam3: Exam = {
         prompt: '現金¥300,000を元入れして開業した。',
         debit: [{ account: '現金', amount: 300000 }],
         credit: [{ account: '資本金', amount: 300000 }],
+        explanation: '事業主からの出資は資本金（純資産）の増加として貸方に記入する。',
       },
       {
         no: 2,
@@ -35,6 +36,7 @@ export const exam3: Exam = {
           { account: '仮払消費税', amount: 15000 },
         ],
         credit: [{ account: '買掛金', amount: 165000 }],
+        explanation: '税抜方式では、支払った消費税額を仮払消費税（資産）として仕入額と区別して処理する。',
       },
       {
         no: 4,
@@ -44,24 +46,28 @@ export const exam3: Exam = {
           { account: '売上', amount: 200000 },
           { account: '仮受消費税', amount: 20000 },
         ],
+        explanation: '税抜方式では、受け取った消費税額を仮受消費税（負債）として売上額と区別して処理する。',
       },
       {
         no: 5,
         prompt: '電子記録債権¥80,000が決済され、当座預金口座に入金された。',
         debit: [{ account: '当座預金', amount: 80000 }],
         credit: [{ account: '電子記録債権', amount: 80000 }],
+        explanation: '電子記録債権が決済されると、電子記録債権（資産）が減少し、当座預金が増加する。',
       },
       {
         no: 6,
         prompt: '買掛金¥60,000の支払いのため、取引銀行を通じて電子記録債務の発生記録を行った。',
         debit: [{ account: '買掛金', amount: 60000 }],
         credit: [{ account: '電子記録債務', amount: 60000 }],
+        explanation: '電子記録債務の発生記録を行うと、買掛金（負債）が電子記録債務（負債）に振り替わる。',
       },
       {
         no: 7,
         prompt: '現金の実際有高を調べたところ、帳簿残高より¥3,000少なかったので、現金過不足勘定で処理した。',
         debit: [{ account: '現金過不足', amount: 3000 }],
         credit: [{ account: '現金', amount: 3000 }],
+        explanation: '帳簿残高より実際有高が少ない場合は現金（資産）を減少させ、差額を現金過不足勘定の借方に記入する。',
       },
       {
         no: 8,
@@ -72,12 +78,14 @@ export const exam3: Exam = {
           { account: '雑損', amount: 500 },
         ],
         credit: [{ account: '現金過不足', amount: 3000 }],
+        explanation: '原因が判明した分は通信費（費用）に振り替え、決算日になっても不明な残額は雑損（費用）として処理する。',
       },
       {
         no: 9,
         prompt: '事務所として使用する建物の敷金（保証金）¥100,000を現金で支払った。',
         debit: [{ account: '差入保証金', amount: 100000 }],
         credit: [{ account: '現金', amount: 100000 }],
+        explanation: '賃貸借契約にともなう敷金・保証金は、将来返還されるため差入保証金（資産）として処理する。',
       },
       {
         no: 10,
@@ -85,18 +93,21 @@ export const exam3: Exam = {
           '郵便切手¥5,000を現金で購入し、通信費として処理していたが、決算日に未使用分¥1,200があることが判明したため、貯蔵品勘定に振り替える。',
         debit: [{ account: '貯蔵品', amount: 1200 }],
         credit: [{ account: '通信費', amount: 1200 }],
+        explanation: '決算日に未使用の郵便切手などがある場合、費用計上済みの分から貯蔵品（資産）に振り替える。',
       },
       {
         no: 11,
         prompt: '店主が私用のために現金¥20,000を引き出した（引出金勘定を用いる）。',
         debit: [{ account: '引出金', amount: 20000 }],
         credit: [{ account: '現金', amount: 20000 }],
+        explanation: '個人企業で店主が私用に現金を引き出した場合、資本金を直接減らさず引出金勘定（資本金の評価勘定）で処理することがある。',
       },
       {
         no: 12,
         prompt: '決算にあたり、引出金勘定の残高¥20,000を資本金勘定に振り替えた。',
         debit: [{ account: '資本金', amount: 20000 }],
         credit: [{ account: '引出金', amount: 20000 }],
+        explanation: '決算にあたり、引出金勘定の残高を資本金勘定に振り替えて相殺する。',
       },
       {
         no: 13,
@@ -106,6 +117,7 @@ export const exam3: Exam = {
           { account: '手形売却損', amount: 800 },
         ],
         credit: [{ account: '受取手形', amount: 80000 }],
+        explanation: '満期前に手形を銀行で割り引くと、受取手形（資産）が減少し、割引料は手形売却損（費用）として処理する。',
       },
       {
         no: 14,
@@ -116,6 +128,7 @@ export const exam3: Exam = {
           { account: '仮払消費税', amount: 15000 },
           { account: '未払消費税', amount: 5000 },
         ],
+        explanation: '仮受消費税と仮払消費税を相殺し、差額（納付額）を未払消費税（負債）として計上する。',
       },
       {
         no: 15,

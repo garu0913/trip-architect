@@ -15,6 +15,7 @@ export const exam2: Exam = {
         prompt: '現金¥400,000を元入れして開業した。',
         debit: [{ account: '現金', amount: 400000 }],
         credit: [{ account: '資本金', amount: 400000 }],
+        explanation: '事業主からの出資は資本金（純資産）の増加として貸方に記入する。',
       },
       {
         no: 2,
@@ -24,6 +25,7 @@ export const exam2: Exam = {
           { account: '現金', amount: 20000 },
           { account: '買掛金', amount: 75000 },
         ],
+        explanation: '仕入（費用）の発生額を、現金支払分と買掛金（負債）の増加分に分けて貸方に記入する。',
       },
       {
         no: 3,
@@ -40,12 +42,14 @@ export const exam2: Exam = {
         prompt: 'かねて仕入先へ振り出していた約束手形¥70,000が満期となり、当座預金口座から支払われた旨、取引銀行より通知を受けた。',
         debit: [{ account: '支払手形', amount: 70000 }],
         credit: [{ account: '当座預金', amount: 70000 }],
+        explanation: '手形代金が決済されると、支払手形（負債）が減少し、当座預金も減少する。',
       },
       {
         no: 5,
         prompt: '得意先から売掛金の回収として、同店振出の約束手形¥90,000を受け取った。',
         debit: [{ account: '受取手形', amount: 90000 }],
         credit: [{ account: '売掛金', amount: 90000 }],
+        explanation: '約束手形を受け取ったら受取手形（資産）の増加、同時に売掛金（資産）が減少する。',
       },
       {
         no: 6,
@@ -57,18 +61,21 @@ export const exam2: Exam = {
           { account: '雑費', amount: 1500 },
         ],
         credit: [{ account: '当座預金', amount: 11500 }],
+        explanation: '小口現金係からの報告にもとづき使った分を費用計上し、同額を小切手で補給する（定額資金前渡制度）。',
       },
       {
         no: 7,
         prompt: '備品¥360,000を購入し、代金は毎月末¥30,000ずつ12回の分割払いの条件で購入した。',
         debit: [{ account: '備品', amount: 360000 }],
         credit: [{ account: '未払金', amount: 360000 }],
+        explanation: '商品以外の物品を後払いで購入した場合の未払い分は未払金（負債）で処理する。',
       },
       {
         no: 8,
         prompt: '現金の実際有高を調べたところ、帳簿残高¥85,000に対し実際有高は¥88,000であり、原因は不明である。',
         debit: [{ account: '現金', amount: 3000 }],
         credit: [{ account: '現金過不足', amount: 3000 }],
+        explanation: '帳簿残高より実際有高が多い場合は現金（資産）を増加させ、差額を現金過不足勘定の貸方に記入する。',
       },
       {
         no: 9,
@@ -79,6 +86,7 @@ export const exam2: Exam = {
           { account: '受取手数料', amount: 2000 },
           { account: '雑益', amount: 1000 },
         ],
+        explanation: '原因が判明した分は該当科目に振り替え、決算日になっても不明な残額は雑益（収益）として処理する。',
       },
       {
         no: 10,
@@ -96,6 +104,7 @@ export const exam2: Exam = {
           { account: '貸倒損失', amount: 7000 },
         ],
         credit: [{ account: '売掛金', amount: 25000 }],
+        explanation: '貸倒引当金の残高を取り崩して充当し、不足する分は貸倒損失（費用）として処理する。',
       },
       {
         no: 12,
@@ -105,24 +114,28 @@ export const exam2: Exam = {
           { account: '土地', amount: 800000 },
           { account: '固定資産売却益', amount: 150000 },
         ],
+        explanation: '売却額と帳簿価額との差額（売却額＞帳簿価額）は固定資産売却益（収益）として貸方に計上する。',
       },
       {
         no: 13,
         prompt: '決算にあたり、当期に支払った支払家賃のうち¥18,000は次期分の前払いであることが判明したため、前払処理を行う。',
         debit: [{ account: '前払家賃', amount: 18000 }],
         credit: [{ account: '支払家賃', amount: 18000 }],
+        explanation: '支払済みの家賃のうち次期分は前払家賃（資産）に振り替え、当期の支払家賃（費用）から差し引く。',
       },
       {
         no: 14,
         prompt: '決算にあたり、借入金に対する利息の未払分¥4,000を計上する。',
         debit: [{ account: '支払利息', amount: 4000 }],
         credit: [{ account: '未払利息', amount: 4000 }],
+        explanation: '当期に発生済みだが未払いの利息は、支払利息（費用）を計上するとともに未払利息（負債）を計上する。',
       },
       {
         no: 15,
         prompt: '決算において、当期純利益¥180,000を損益勘定から資本金勘定に振り替えた。',
         debit: [{ account: '損益', amount: 180000 }],
         credit: [{ account: '資本金', amount: 180000 }],
+        explanation: '決算振替仕訳により、損益勘定の貸方残高（当期純利益）を資本金勘定へ振り替える。',
       },
     ],
   },

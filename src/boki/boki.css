@@ -1,0 +1,57 @@
+.boki-scope {
+  --boki-bg: #eef1f6;
+  --boki-surface: #ffffff;
+  --boki-border: #d7dce4;
+  --boki-border-strong: #b7c0cd;
+  --boki-text: #1f2733;
+  --boki-text-sub: #5b6472;
+  --boki-text-muted: #98a1ae;
+  --boki-primary: #1e4b8f;
+  --boki-primary-hover: #163a70;
+  --boki-primary-soft: #e5edf9;
+  --boki-correct: #197a51;
+  --boki-correct-bg: #e5f5ec;
+  --boki-incorrect: #b93a3a;
+  --boki-incorrect-bg: #fbeaea;
+  --boki-header-bg: #16233b;
+  --boki-header-text: #e7ecf5;
+
+  font-family: 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  background-color: var(--boki-bg);
+  color: var(--boki-text);
+  min-height: 100vh;
+}
+
+.boki-scope table {
+  font-variant-numeric: tabular-nums;
+}
+
+.boki-scope input,
+.boki-scope select {
+  font-variant-numeric: tabular-nums;
+}
+
+.boki-tab {
+  border-bottom: 2px solid transparent;
+  color: var(--boki-text-muted);
+}
+
+.boki-tab[data-active="true"] {
+  border-bottom-color: var(--boki-primary);
+  color: var(--boki-primary);
+  font-weight: 600;
+}
+
+.boki-btn-primary {
+  background-color: var(--boki-primary);
+  color: #ffffff;
+}
+
+.boki-btn-primary:hover {
+  background-color: var(--boki-primary-hover);
+}
+
+.boki-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

@@ -15,27 +15,32 @@ export function TableProblem({
   const grade = submitted ? gradeTableProblem(problem, answers) : undefined;
 
   return (
-    <section className="card p-5 sm:p-7">
+    <section className="bg-[var(--boki-surface)] border border-[var(--boki-border)] rounded-sm p-5 sm:p-7">
       <div className="flex items-start justify-between gap-3 mb-1">
-        <h2 className="font-display text-lg text-text">{problem.heading}</h2>
+        <h2 className="text-lg font-bold text-[var(--boki-text)]">{problem.heading}</h2>
         {submitted && grade && (
           <span
             className={`shrink-0 text-xs px-2 py-0.5 rounded-sm ${
               grade.correctCount === grade.total
-                ? 'bg-green-100 text-green-700'
-                : 'bg-accent/10 text-accent'
+                ? 'bg-[var(--boki-correct-bg)] text-[var(--boki-correct)]'
+                : 'bg-[var(--boki-incorrect-bg)] text-[var(--boki-incorrect)]'
             }`}
           >
             {grade.correctCount}/{grade.total} 正解
           </span>
         )}
       </div>
-      <p className="text-sm text-text-sub mb-4 whitespace-pre-wrap leading-relaxed">{problem.instructions}</p>
+      <p className="text-sm text-[var(--boki-text-sub)] mb-4 whitespace-pre-wrap leading-relaxed">
+        {problem.instructions}
+      </p>
 
       {problem.wordBank && (
         <div className="flex flex-wrap gap-1.5 mb-4">
           {problem.wordBank.map((w) => (
-            <span key={w} className="text-xs px-2 py-1 bg-base-sub text-text-sub rounded-sm border border-edge">
+            <span
+              key={w}
+              className="text-xs px-2 py-1 bg-[var(--boki-bg)] text-[var(--boki-text-sub)] rounded-sm border border-[var(--boki-border)]"
+            >
               {w}
             </span>
           ))}
@@ -53,7 +58,7 @@ export function TableProblem({
                       <th
                         key={ci}
                         colSpan={cell.colSpan}
-                        className={`border border-edge px-2 py-1.5 bg-base-sub font-medium text-text-sub ${
+                        className={`border border-[var(--boki-border)] px-2 py-1.5 bg-[var(--boki-primary-soft)] font-medium text-[var(--boki-text-sub)] ${
                           cell.sub ? 'text-[11px]' : ''
                         } ${cell.align === 'right' ? 'text-right' : cell.align === 'left' ? 'text-left' : 'text-center'}`}
                       >
@@ -65,11 +70,11 @@ export function TableProblem({
                     const ok = grade?.results[cell.blank];
                     const cellBg = submitted
                       ? ok
-                        ? 'bg-green-50'
-                        : 'bg-accent/5'
+                        ? 'bg-[var(--boki-correct-bg)]'
+                        : 'bg-[var(--boki-incorrect-bg)]'
                       : '';
                     return (
-                      <td key={ci} colSpan={cell.colSpan} className={`border border-edge p-0.5 ${cellBg}`}>
+                      <td key={ci} colSpan={cell.colSpan} className={`border border-[var(--boki-border)] p-0.5 ${cellBg}`}>
                         <input
                           disabled={submitted}
                           type="text"
@@ -79,7 +84,7 @@ export function TableProblem({
                           className="w-full min-w-[70px] px-1.5 py-1 text-right bg-transparent outline-none disabled:opacity-90"
                         />
                         {submitted && !ok && (
-                          <div className="px-1.5 pb-1 text-[10px] text-accent text-right">
+                          <div className="px-1.5 pb-1 text-[10px] text-right text-[var(--boki-incorrect)]">
                             正解：{problem.blanks.find((b) => b.id === cell.blank)?.answer.split('|')[0]}
                           </div>
                         )}
@@ -90,8 +95,8 @@ export function TableProblem({
                     <td
                       key={ci}
                       colSpan={cell.colSpan}
-                      className={`border border-edge px-2 py-1.5 ${cell.bold ? 'font-semibold' : ''} ${
-                        cell.sub ? 'bg-base-sub text-text-sub' : ''
+                      className={`border border-[var(--boki-border)] px-2 py-1.5 ${cell.bold ? 'font-semibold' : ''} ${
+                        cell.sub ? 'bg-[var(--boki-bg)] text-[var(--boki-text-sub)]' : ''
                       } ${cell.align === 'right' ? 'text-right' : cell.align === 'left' ? 'text-left' : 'text-center'}`}
                     >
                       {cell.text}
@@ -105,8 +110,8 @@ export function TableProblem({
       </div>
 
       {submitted && problem.note && (
-        <div className="mt-4 text-xs text-text-sub bg-base-sub p-3 rounded-sm leading-relaxed">
-          <span className="font-medium text-text">解説：</span>
+        <div className="mt-4 text-xs text-[var(--boki-text-sub)] bg-[var(--boki-bg)] p-3 rounded-sm leading-relaxed">
+          <span className="font-semibold text-[var(--boki-text)]">解説：</span>
           {problem.note}
         </div>
       )}
