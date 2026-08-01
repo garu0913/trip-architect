@@ -7,6 +7,7 @@ import { ItineraryPage } from './pages/ItineraryPage';
 import { TransitPage } from './pages/TransitPage';
 import { FinancePage } from './pages/FinancePage';
 import { SharePage } from './pages/SharePage';
+import { BokiApp } from './boki/BokiApp';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           <Route path="/finance" element={<FinancePage />} />
           <Route path="/share/:tripId" element={<SharePage />} />
         </Route>
+        <Route path="/boki/*" element={<BokiApp />} />
       </Routes>
     </BrowserRouter>
   );

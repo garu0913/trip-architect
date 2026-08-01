@@ -1,0 +1,83 @@
+.boki-scope {
+  --boki-bg: #eef1f6;
+  --boki-surface: #ffffff;
+  --boki-border: #d7dce4;
+  --boki-border-strong: #b7c0cd;
+  --boki-text: #1f2733;
+  --boki-text-sub: #5b6472;
+  --boki-text-muted: #98a1ae;
+  --boki-primary: #1e4b8f;
+  --boki-primary-hover: #163a70;
+  --boki-primary-soft: #e5edf9;
+  --boki-panel-bg: #dee8f6;
+  --boki-panel-border: #b9cbe6;
+  --boki-section-bar: #3c4657;
+  --boki-correct: #0f7a3d;
+  --boki-correct-bg: #cdedd8;
+  --boki-incorrect: #ffffff;
+  --boki-incorrect-bg: #e2483f;
+  --boki-header-bg: #16233b;
+  --boki-header-text: #e7ecf5;
+
+  font-family: 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+  background-color: var(--boki-bg);
+  color: var(--boki-text);
+  min-height: 100vh;
+}
+
+.boki-scope table {
+  font-variant-numeric: tabular-nums;
+}
+
+.boki-scope input,
+.boki-scope select {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Answer field: always a clear white box with a visible border, so it
+   reads as "type here" against any surrounding tinted panel. */
+.boki-answer {
+  background-color: #ffffff;
+  border: 1.5px solid var(--boki-primary);
+  border-radius: 2px;
+}
+
+.boki-answer:disabled,
+.boki-answer[data-graded="true"] {
+  border-color: var(--boki-border-strong);
+}
+
+.boki-answer[data-graded="true"][data-correct="true"] {
+  background-color: var(--boki-correct-bg);
+  border-color: var(--boki-correct);
+}
+
+.boki-answer[data-graded="true"][data-correct="false"] {
+  background-color: var(--boki-incorrect-bg);
+  border-color: var(--boki-incorrect-bg);
+  color: #ffffff;
+}
+
+.boki-tab {
+  color: var(--boki-text-muted);
+  background: transparent;
+}
+
+.boki-tab[data-active="true"] {
+  color: #ffffff;
+  background-color: var(--boki-primary);
+}
+
+.boki-btn-primary {
+  background-color: var(--boki-primary);
+  color: #ffffff;
+}
+
+.boki-btn-primary:hover {
+  background-color: var(--boki-primary-hover);
+}
+
+.boki-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
